@@ -15,7 +15,7 @@ public class PairingInputTest {
        StandingEntry player = new StandingEntry(1, 0, 0, 1);
        OpponentPair pair = new OpponentPair(1, 2); 
 
-        assertThatIllegalArgumentException().isThrownBy(() -> new PairingInput(List.of(player), Set.of(pair), 1)).withMessage("Invalid");
+        assertThatIllegalArgumentException().isThrownBy(() -> new PairingInput(List.of(player), Set.of(pair), 1)).withMessageContaining("Invalid");
     }
 
     @Test
@@ -23,7 +23,7 @@ public class PairingInputTest {
        List<StandingEntry> players = Collections.emptyList();
        OpponentPair pair = new OpponentPair(1, 2);
 
-        assertThatIllegalArgumentException().isThrownBy(() -> new PairingInput(players, Set.of(pair), 1)).withMessage("Invalid");
+        assertThatIllegalArgumentException().isThrownBy(() -> new PairingInput(players, Set.of(pair), 1)).withMessageContaining("Invalid");
     }
 
     @Test
@@ -32,7 +32,7 @@ public class PairingInputTest {
        StandingEntry player2 = new StandingEntry(1, 0, 0, 1);
        OpponentPair pair = new OpponentPair(1, 2);
        
-       assertThatIllegalArgumentException().isThrownBy(() -> new PairingInput(List.of(player1, player2), Set.of(pair), 1)).withMessage("player");
+       assertThatIllegalArgumentException().isThrownBy(() -> new PairingInput(List.of(player1, player2), Set.of(pair), 1)).withMessageContaining("player");
     }
 
     @Test
@@ -41,7 +41,7 @@ public class PairingInputTest {
        StandingEntry player2 = new StandingEntry(12, 0, 0, 1);
        OpponentPair pair = new OpponentPair(1, 2); 
 
-        assertThatIllegalArgumentException().isThrownBy(() -> new PairingInput(List.of(player1, player2), Set.of(pair), 0)).withMessage("Swiss");
+        assertThatIllegalArgumentException().isThrownBy(() -> new PairingInput(List.of(player1, player2), Set.of(pair), 0)).withMessageContaining("Swiss");
     }
 
     @Test
@@ -50,6 +50,6 @@ public class PairingInputTest {
        StandingEntry player2 = new StandingEntry(12, 0, 0, 1);
        OpponentPair pair = new OpponentPair(1, 2); 
 
-        assertThatIllegalArgumentException().isThrownBy(() -> new PairingInput(List.of(player1, player2), Set.of(pair), -1)).withMessage("Swiss");
+        assertThatIllegalArgumentException().isThrownBy(() -> new PairingInput(List.of(player1, player2), Set.of(pair), -1)).withMessageContaining("Swiss");
     }
 }

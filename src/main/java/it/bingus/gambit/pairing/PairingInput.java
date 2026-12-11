@@ -1,6 +1,6 @@
 package it.bingus.gambit.pairing;
 
-import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -12,10 +12,13 @@ public record PairingInput(List<StandingEntry> standings, Set<OpponentPair> alre
        if (swissRound < 1)
             throw new IllegalArgumentException("Swiss round value must be at least 1");
 
-       List<Long> x = Collections.emptyList();
+       Set<Long> x = HashSet.newHashSet(standings.size());
+
        for (StandingEntry player: standings) {
-        x.contains(player.playerId()) ? throw new IllegalArgumentException("The player list must not have duplicate playerIDs") :
-         x.add(player.playerId());
+          long id = player.playerId();
+          if (!x.add(id)) {
+               throw new IllegalArgumentException("Duplicate playerIDs in standings: " + id);
+          }
        }
     }
 }
