@@ -1,11 +1,13 @@
 package it.bingus.gambit.pairing;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 
-public class StandingEntryTest {
+class StandingEntryTest {
 
     @ParameterizedTest(name = "{0} = {1} -> declined")
     @CsvSource({
@@ -18,6 +20,15 @@ public class StandingEntryTest {
         assertThatIllegalArgumentException()
             .isThrownBy(() -> entryWith(field, value))
             .withMessageContaining(field);
+    }
+
+    @Test
+    void acceptsLowestValidValues() {
+        StandingEntry entry = new StandingEntry(1L, 0, 0, 1);
+
+        assertThat(entry.wins()).isZero();
+        assertThat(entry.byeCount()).isZero();
+        assertThat(entry.seed()).isEqualTo(1);
     }
 
     private static StandingEntry entryWith(String field, int value) {
