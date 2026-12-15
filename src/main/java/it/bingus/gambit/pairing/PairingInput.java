@@ -6,8 +6,14 @@ import java.util.Set;
 
 public record PairingInput(List<StandingEntry> standings, Set<OpponentPair> alreadyPlayed, int swissRound) {
     public PairingInput{
+     standings = List.copyOf(standings);
+     alreadyPlayed = Set.copyOf(alreadyPlayed);
+
        if (standings.size() < 2)
             throw new IllegalArgumentException("Invalid number players");
+
+       if(alreadyPlayed == null)
+          throw new NullPointerException("The alreadyPlayed parameter must not be null");
 
        if (swissRound < 1)
             throw new IllegalArgumentException("Swiss round value must be at least 1");
