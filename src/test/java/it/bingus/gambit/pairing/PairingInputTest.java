@@ -132,8 +132,8 @@ class PairingInputTest {
 
     // ---------- Helper ----------
 
-    // Giocatore con 0 vittorie e 0 bye: qui contano solo id e seed
-    private static StandingEntry player(long id, int seed) {
-        return new StandingEntry(id, 0, 0, seed);
+    // Giocatore con 0 vittorie e 0 bye: qui contano solo id ed elo 
+    private static StandingEntry player(long id, int elo) {
+        return new StandingEntry(id, 0, 0, elo);
     }
 }

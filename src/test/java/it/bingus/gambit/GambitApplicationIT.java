@@ -16,5 +16,5 @@ public class GambitApplicationIT {
 
     @Test
     void contextLoads_andFlywayMigrates() {
-    } // se parte, V1/V2 si applicano e validate passa
+    } 
 }
