@@ -23,7 +23,7 @@ class StandingEntryTest {
 
     @Test
     void acceptsLowestValidValues() {
-        StandingEntry entry = new StandingEntry(1L, 0, 0, 1);
+        StandingEntry entry = new StandingEntry(1L, 0, 0, 0);
 
         assertThat(entry.wins()).isZero();
         assertThat(entry.byeCount()).isZero();
