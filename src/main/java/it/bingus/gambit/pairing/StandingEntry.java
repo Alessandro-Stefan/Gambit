@@ -14,7 +14,7 @@ public record StandingEntry(long playerId, int wins, int byeCount, int elo) {
             throw new IllegalArgumentException("elo parameter cannot have negative value");
     }
 
-    static final Comparator<StandingEntry> CANONICAL_ORDER = Comparator.comparingInt(StandingEntry::wins)// ;
-            .thenComparing(StandingEntry::elo);
-    // .thenComparing(StandingEntry::playerId).reversed();
+    static final Comparator<StandingEntry> CANONICAL_ORDER = Comparator.comparingInt(StandingEntry::wins)
+            .thenComparing(StandingEntry::elo).reversed()
+            .thenComparing(StandingEntry::playerId);
 }

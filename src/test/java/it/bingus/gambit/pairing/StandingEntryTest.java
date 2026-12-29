@@ -7,6 +7,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 
+import java.util.ArrayList;
 import java.util.List;
 
 class StandingEntryTest {
@@ -34,11 +35,16 @@ class StandingEntryTest {
 
     @Test
     void ordersRecordsCanonically() {
-        StandingEntry player1 = new StandingEntry(7L, 1, 0, 1800);
-        StandingEntry player2 = new StandingEntry(4L, 2, 0, 1500);
-        StandingEntry player3 = new StandingEntry(9L, 2, 0, 1600);
-        StandingEntry player4 = new StandingEntry(2L, 1, 0, 1800);
+        StandingEntry player7 = new StandingEntry(7L, 1, 0, 1800);
+        StandingEntry player4 = new StandingEntry(4L, 2, 0, 1500);
+        StandingEntry player9 = new StandingEntry(9L, 2, 0, 1600);
+        StandingEntry player2 = new StandingEntry(2L, 1, 0, 1800);
 
+        List<StandingEntry> list = new ArrayList<>(List.of(player7, player4, player9, player2));
+
+        list.sort(StandingEntry.CANONICAL_ORDER);
+
+        assertThat(list).containsExactly(player9, player4, player2, player7);
     }
 
     private static StandingEntry entryWith(String field, int value) {
