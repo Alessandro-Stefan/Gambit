@@ -15,6 +15,6 @@ public record StandingEntry(long playerId, int wins, int byeCount, int elo) {
     }
 
     static final Comparator<StandingEntry> CANONICAL_ORDER = Comparator.comparingInt(StandingEntry::wins)
-            .thenComparing(StandingEntry::elo).reversed()
-            .thenComparing(StandingEntry::playerId);
+            .thenComparingInt(StandingEntry::elo).reversed()
+            .thenComparingLong(StandingEntry::playerId);
 }
